@@ -1,6 +1,0 @@
-\babel@toc {brazil}{}\relax 
-\beamer@sectionintoc {2}{Introdução}{3}{0}{1}
-\beamer@sectionintoc {3}{Acesso ao Portal}{3}{0}{2}
-\beamer@sectionintoc {4}{Perfis de usuário}{4}{0}{3}
-\beamer@sectionintoc {5}{Módulo Biblioteca}{5}{0}{4}
-\beamer@sectionintoc {6}{Módulo Insumos}{10}{0}{5}
