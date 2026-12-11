@@ -1,0 +1,184 @@
+\documentclass{beamer}
+
+\usepackage{beamerthemesplit}
+\usepackage{amsfonts}
+
+% Prepara o uso da lingua portuguesa
+\usepackage{ucs}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{multicol}
+
+% Para incluir graficos.
+\usepackage{graphicx}
+
+% Escolhendo o tema
+\usetheme{Frankfurt}
+
+% Folha de título.
+
+
+%% TÍTULO TEMPORÁRIO -> pensar em um melhor
+\title[Título Resumido]{Portal LSDi} 
+\author[Nome Resumido]{Biblioteca e Insumos} 
+\date{Novembro de 2026}
+\institute[LSDi-UFMA]{Laboratório de Sistemas Distribuídos Inteligentes (LSDi)\\Universidade Federal do Maranhão (UFMA)\\\url{http://www.lsdi.ufma.br}}
+
+\logo{\includegraphics[width=2cm]{figuras/lsdi_ufma.png}}
+
+\begin{document}
+% Inclui numeração no rodapé dos slides
+\setbeamertemplate{footline}[frame number]
+\AtBeginSection[]
+
+\frame{\titlepage}
+% ----------------------------------------------------------------
+\section[Sumário]{}
+
+\frame{
+\frametitle{Sumário}
+\tableofcontents[]
+}
+
+\section[Introdução]{Introdução}
+
+%--------------------------------------------
+
+
+\section[Acesso ao Portal]{Acesso ao Portal}
+
+% ------------------------------------------------------------
+\frame
+{
+\frametitle{Acesso ao Portal: VPN do LSDi}
+
+\begin{itemize}
+  \item Desde \textbf{10/06/2026}, o GitLab (\url{https://git.lsdi.ufma.br/}) e os demais serviços do laboratório só ficam acessíveis pela \textbf{rede interna do LSDi}.
+  \item Formas de acesso:
+  \begin{enumerate}
+    \item Conectado fisicamente à rede do LSDi; ou
+    \item Usando a \textbf{VPN do laboratório}.
+  \end{enumerate}
+  \item A VPN também dá acesso às máquinas de experimentos (é preciso saber o \textbf{IP local} e a \textbf{porta} da máquina).
+\end{itemize}
+
+\vspace{0.3cm}
+\begin{block}{Vídeo de instalação}
+\scriptsize\url{https://drive.google.com/drive/folders/1UPEGAeqjVBqyv4QeIK-aau7pRrlLpJTS?usp=sharing}
+\end{block}
+
+\small Dúvidas: \href{mailto:adm@lsdi.ufma.br}{adm@lsdi.ufma.br}
+}
+
+% ------------------------------------------------------------
+\section{Perfis de usuário}
+
+\frame
+{
+\frametitle{Perfis de usuário}
+
+\small Os módulos de \textbf{Insumos} e \textbf{Biblioteca} compartilham três perfis de usuário:
+
+\vspace{0.5cm}
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|p{0.6\textwidth}|}
+  \hline
+  \textbf{Perfil} & \textbf{Atribuições} \\
+  \hline
+  Aluno         & Solicita materiais; consulta o acervo e suas solicitações \\
+  \hline
+  Administrador & Registra entrega e devolução \\
+  \hline
+  Professor     & Aprova ou nega solicitações; acesso a todas as funcionalidades; trilha de auditoria \\
+  \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+\begin{center}
+  \scriptsize \textbf{Fluxo:} solicitação (aluno) $\rightarrow$ aprovação (professor) $\rightarrow$ entrega (admin) $\rightarrow$ devolução (admin)
+\end{center}
+}
+ 
+
+%--------------------------------------------
+
+
+\section[Módulo Biblioteca]{Módulo Biblioteca}
+\frame
+{
+\frametitle{Visão geral}
+\begin{itemize}
+    % acesso pelo Acesso Rápido do Dashboard ou pela aba de módulos da Sidebar
+    \item Contém 5 abas: Livros, Trabalhos Acadêmicos, Solicitações, Empréstimos e Devoluções.
+\end{itemize}
+\begin{figure}
+    \centering
+    \includegraphics[width=10cm]{prints/biblioteca.png}
+    \caption{Módulo biblioteca}
+    \label{fig:placeholder}
+\end{figure}
+
+
+
+% O módulo apresenta uma lista dos materiais que compõem o acervo. Ao clicar no título de uma obra, é possível visualizar os detalhes do material selecionado, como  é possível realizar buscas de livros, periódicos e materiais técnicos; visualizar os que estão disponíveis/emprestados/sem visibilidade
+}
+
+\frame
+{
+\frametitle{Consulta ao acervo}
+\begin{itemize}
+%O módulo apresenta uma lista dos materiais que compõem o acervo.
+    \only<1>{\item É possível realizar buscas de livros, periódicos e materiais técnicos que compõem o acervo;}
+    \only<2-3>{\item Ao clicar no título de uma obra, é possível visualizar os detalhes do material selecionado;}
+        
+\end{itemize}
+    \only<1>{
+    \begin{figure}
+        \centering
+        \includegraphics[width=10cm]{prints/pesquisa_livro.png}
+        \caption{Pesquisa de material}
+        \label{fig:placeholder}
+    \end{figure}}
+    
+    \only<2>{
+    \begin{figure}
+        \centering
+        \includegraphics[width=10cm]{prints/selecao_material.png}
+        \caption{Detalhes do material}
+        \label{fig:placeholder}
+    \end{figure}}
+
+    \only<3>{
+    \begin{figure}
+        \centering
+        \includegraphics[width=10cm]{prints/detalhe_livro.png}
+        \caption{Detalhes do material}
+        \label{fig:placeholder}
+    \end{figure}}
+
+}
+
+\frame
+{
+\frametitle{Trabalhos Acadêmicos}
+
+% é possível visualizar por monografia, dissertação ou tese, além de fazer uma busca por título, autor ou orientador utilizando a barra de pesquisa
+% foto da tela 
+
+
+}
+
+% proximo modulo: solicitações (preciso ver como essa parte se diferencia entre aluno/adm/professor)
+%--------------------------------------------
+\section[Módulo Insumos]{Módulo Insumos}
+\frame
+{
+\frametitle{Módulo Insumos}
+}
+
+
+\end{document}
+

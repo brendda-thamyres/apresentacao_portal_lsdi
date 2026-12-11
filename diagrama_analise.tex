@@ -1,0 +1,79 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta,calc,backgrounds}
+
+\begin{document}
+% ===== Início do diagrama =====
+\begin{tikzpicture}[
+    font=\small,
+    >={Stealth[length=2.2mm]},
+    box/.style={draw=black!70, fill=blue!6, rounded corners=3pt, thick,
+                minimum width=2.8cm, minimum height=0.9cm, align=center},
+    sub/.style={draw=black!70, fill=blue!18, rounded corners=2pt, thick,
+                minimum height=0.55cm, font=\footnotesize, align=center},
+    job/.style={draw=black!70, fill=blue!18, rounded corners=3pt, thick,
+                minimum width=2.2cm, minimum height=1.2cm, align=center},
+    flow/.style={->, thick, black!75},
+    link/.style={thick, black!75},
+]
+
+% --- Títulos das colunas ---
+\node[font=\small\bfseries, black!80] at (0,3.3) {Real-Time};
+\node[font=\small\bfseries, black!80] at (6,3.3) {Batch};
+
+% --- Orquestrador e Scheduler ---
+\node[box, minimum width=3cm] (orch) at (3,2.2) {Orchestrator};
+\node[box, minimum width=2.2cm] (sched) at (8.4,2.2) {Scheduler};
+\draw[link] (orch.east) -- (sched.west);
+
+% --- CEP  ---
+\node[box, minimum width=2.4cm, minimum height=1.3cm] (cep) at (0,0) {};
+\begin{scope}[shift={(cep.center)}, black!75, thick]
+    \coordinate (n1) at (-0.6,0.05);
+    \coordinate (n2) at (-0.05,0.35);
+    \coordinate (n3) at (0.15,-0.2);
+    \coordinate (n4) at (0.65,0.35);
+    \coordinate (n5) at (0.7,-0.2);
+    \draw (n1) -- (n2) -- (n4);
+    \draw (n2) -- (n3) -- (n5);
+    \foreach \p in {n1,n2,n3,n4,n5}
+        \filldraw[fill=white] (\p) circle (0.09);
+\end{scope}
+\node[font=\small\bfseries, black!80, anchor=west] at ($(cep.east)+(0.1,0)$) {CEP};
+
+% --- Spark Jobs  ---
+\node[job] (j3) at (6.2,0.16) {};
+\node[job] (j2) at (6.1,0.08) {};
+\node[job] (spark) at (6,0) {Spark\\Jobs};
+
+% --- Fluxos ---
+% Entrada de dados no CEP
+\draw[flow] ($(cep.west)+(-2.2,0)$) -- node[above, font=\footnotesize, black!70, pos=0.42] {Data streams} (cep.west);
+% Orquestrador coordena CEP e batch
+\draw[flow] (orch.west) -| (cep.north);
+\draw[flow] (6,2.2) -- (6,0.62);
+% Relógio no caminho do Scheduler
+\begin{scope}[shift={(6.55,1.4)}, thick, black!75]
+    \filldraw[fill=white] (0,0) circle (0.25);
+    \draw (0,0) -- (0,0.16);
+    \draw (0,0) -- (0.12,-0.06);
+\end{scope}
+
+% --- Persistência ---
+\node[box, minimum width=9.4cm, minimum height=0.8cm] (pers) at (3,-2.3) {Persistence};
+\node[sub, minimum width=4.6cm, anchor=north east] (ts)  at ($(pers.south)+(-0.05,-0.05)$) {Time Series};
+\node[sub, minimum width=4.6cm, anchor=north west] (rel) at ($(pers.south)+(0.05,-0.05)$) {Relational};
+
+\draw[flow, <->] (cep.south) -- (cep.south |- pers.north);
+\draw[flow, <->] (spark.south) -- (spark.south |- pers.north);
+
+% --- Divisória entre colunas ---
+\begin{scope}[on background layer]
+    \draw[black!35, thick] (3,1.6) -- (3,-1.75);
+\end{scope}
+
+\end{tikzpicture}
+% ===== Fim do diagrama =====
+\end{document}

@@ -1,0 +1,95 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta,calc,backgrounds}
+
+\begin{document}
+% ===== Início do diagrama ) =====
+\begin{tikzpicture}[
+    font=\small,
+    >={Stealth[length=2.2mm]},
+    box/.style={draw=black!70, fill=blue!6, rounded corners=3pt, thick,
+                minimum width=3.2cm, minimum height=1.1cm, align=center},
+    sub/.style={draw=black!70, fill=blue!18, rounded corners=2pt, thick,
+                minimum width=1.6cm, minimum height=0.6cm, font=\footnotesize, align=center},
+    svc/.style={draw=black!70, fill=blue!18, rounded corners=2pt, thick,
+                text width=3.7cm, minimum height=0.7cm, font=\footnotesize, align=center},
+    num/.style={circle, fill=black!75, text=white, font=\scriptsize\bfseries,
+                inner sep=1.2pt, minimum size=4mm},
+    flow/.style={->, thick, black!75},
+]
+
+% --- Caixas principais ---
+\node[box] (b1) at (0,0)      {Data Collection};
+\node[box] (b2) at (5,0)      {Data Analysis};
+\node[sub, anchor=north east] (rt)    at (b2.south) {Real-Time};
+\node[sub, anchor=north west] (batch) at (b2.south) {Batch};
+\node[box] (b4) at (10,0)     {Mobility and\\Environmental Data};
+\node[box] (b3) at (5,-3.4)   {Persistence};
+\node[box] (b5) at (0.8,-4.6) {User Feedback};
+
+% --- Números ---
+\foreach \n/\b in {1/b1, 2/b2, 3/b3, 4/b4, 5/b5}
+    \node[num] at (\b.north west) {\n};
+
+% --- Serviços de mobilidade e ambiente ---
+\node[svc] (gf)  at (14.9,1.3) {Geofencing (GF)};
+\node[svc] (ids) at (14.9,0)    {Indoor Data Service (IDS)};
+\node[svc, minimum height=0.9cm] (e3)  at (15.1,-1.26) {};
+\node[svc, minimum height=0.9cm] (e2)  at (15.0,-1.33) {};
+\node[svc, minimum height=0.9cm] (edt) at (14.9,-1.4) {Environmental Digital\\Twins (EDTs)};
+
+% Chave ligando a caixa 4 aos serviços
+\coordinate (br) at (12.6,0);
+\draw[thick, black!75, line join=miter] (gf.west) -| (br) |- (edt.west);
+\draw[thick, black!75] (b4.east |- br) -- (ids.west);
+
+% --- Trabalhador ---
+\begin{scope}[shift={(-3.2,-2.3)}, thick, black!80]
+    \draw (0,0.95) circle (0.22);
+    \draw (0,0.73) -- (0,0.05);
+    \draw (-0.35,0.5) -- (0,0.6) -- (0.35,0.5);
+    \draw (-0.3,-0.55) -- (0,0.05) -- (0.3,-0.55);
+    \coordinate (wtop) at (0,1.2);
+    \coordinate (wbot) at (0,-0.6);
+\end{scope}
+\node[font=\footnotesize, black!70, anchor=east] at ($(wtop)!0.5!(wbot)+(-0.45,0)$) {Worker};
+
+% --- Fluxos ---
+\draw[flow] (wtop) |- (b1.west);
+\draw[flow] (b1) -- (b2);
+\draw[flow] ($(b1.north)+(0.9,0)$) -- ++(0,1.1) -| (b4.north);
+\draw[flow, <->] (rt.south)    -- (rt.south |- b3.north);
+\draw[flow, <->] (batch.south) -- (batch.south |- b3.north);
+\draw[flow] (b4.south) |- (b3.east);
+\draw[flow] (rt.west) -| (b5.north);
+\draw[flow] (b3.south) |- (b5.east);
+\draw[flow] (b5.west) -| (wbot);
+
+% --- Profissional de saúde ---
+\begin{scope}[shift={(-5.2,-4.75)}, thick, black!80]
+    \draw (0,0.95) circle (0.22);
+    \draw (0,0.73) -- (0,0.05);
+    \draw (-0.35,0.5) -- (0,0.6) -- (0.35,0.5);
+    \draw (-0.3,-0.55) -- (0,0.05) -- (0.3,-0.55);
+    \coordinate (hp) at (0.4,0.35);
+\end{scope}
+\node[font=\footnotesize, black!70, align=center, below=2pt] at (-5.2,-5.35) {Health\\Professionals};
+\draw[flow] ($(b5.west)+(0,-0.3)$) -- (hp |- {$(b5.west)+(0,-0.3)$});
+
+% --- Regiões ---
+\begin{scope}[on background layer]
+    \draw[draw=black!40, fill=black!3, rounded corners=8pt, thick] (-2.3,2.3) rectangle (2.8,-5.7);
+    \draw[draw=black!40, fill=black!3, rounded corners=8pt, thick] (3.1,2.3) rectangle (11.9,-5.7);
+    \draw[draw=black!40, fill=black!3, rounded corners=8pt, thick] (12.2,2.3) rectangle (17.3,-5.7);
+    \draw[draw=black!55, dashed, thick, rounded corners=5pt, fill=white] (-1.95,1.3) rectangle (1.95,-0.68);
+\end{scope}
+\node[font=\scriptsize\itshape, black!70, anchor=north west] at (-1.9,1.27) {Smartphone (edge)};
+\node[font=\small\bfseries, black!70, anchor=north] at (0.25,-5.8) {HDT Front-End};
+\node[font=\small\bfseries, black!70, anchor=north, align=center] at (7.5,-5.8) {HDT Back-End\\[-1pt]{\footnotesize\mdseries (cluster)}};
+\node[font=\small\bfseries, black!70, anchor=north] at (14.75,-5.8) {HDT External Services};
+
+\end{tikzpicture}
+% ===== Fim do diagrama =====
+\end{document}
